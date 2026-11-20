@@ -29,7 +29,7 @@
 
 $("#navbar").load("navbar.html");
 
-const API_BASE = 'http://localhost:3000';
+import { API_BASE, authFetch} from './api.js';
 
 let preferences = {
     favoriteGenres: [],
@@ -148,11 +148,21 @@ function renderMovies() {
 
 // load movies, watch history, and preferences
 function loadData() {
+    //Promise.all([
+    //    fetch(`${API_BASE}/movies`).then(res => res.json()),
+    //    fetch(`${API_BASE}/history`).then(res => res.json()),
+        // if preferences fail to load,  use defaults
+    //    fetch(`${API_BASE}/preferences`)
+    //        .then(res => res.ok ? res.json() : {})
+    //        .catch(() => ({}))
+    //])
     Promise.all([
         fetch(`${API_BASE}/movies`).then(res => res.json()),
-        fetch(`${API_BASE}/history`).then(res => res.json()),
-        // if preferences fail to load,  use defaults
-        fetch(`${API_BASE}/preferences`)
+        authFetch('/history').then(res => {
+            if (!res.ok) throw new Error("Could not load history");
+            return res.json();
+        }),
+        authFetch('/preferences')
             .then(res => res.ok ? res.json() : {})
             .catch(() => ({}))
     ])
@@ -176,7 +186,7 @@ document.getElementById("movie-container").addEventListener("click", event => {
     const button = event.target;
     const movieId = Number(button.dataset.id);
 
-    fetch(`${API_BASE}/history`, {
+    authFetch(`/history`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ movie_id: movieId })

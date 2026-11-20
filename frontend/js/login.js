@@ -34,7 +34,7 @@ const message = document.getElementById('login-message');
 //let creatingAccount = false;
 
 onAuthStateChanged(auth, async (user) => {
-  if (user && !creatingAccount){
+  if (user){
     await syncUser(user);
     window.location.href = '/frontend/index.html';
   } 

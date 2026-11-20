@@ -42,7 +42,7 @@ app.use(cors({
 app.use(express.json());
 
 // TODO: replace with the logged-in user's id once login works
-const TEMP_USER_ID = 1;
+// const TEMP_USER_ID = 1;
 
 // tables ----------------
 db.run(`CREATE TABLE IF NOT EXISTS movies (
@@ -122,32 +122,33 @@ app.get('/movies', (req, res) => {
 
 // watch history ----------------
 // get watch history
-app.get('/history', (req, res) => {
+app.get('/history', requireAuth, (req, res) => {
   const sql = `
     SELECT movies.*, watch_history.id AS history_id, watch_history.date_watched
     FROM watch_history
     JOIN movies ON watch_history.movie_id = movies.id
+    WHERE watch_history.user_id = ?
   `;
-  db.all(sql, [], (err, rows) => {
+  db.all(sql, [req.userId], (err, rows) => {
     if (err) return res.status(500).json({ error: err.message });
     res.json(rows);
   });
 });
 
 // add movie to watch history
-app.post('/history', (req, res) => {
+app.post('/history', requireAuth, (req, res) => {
     const {movie_id} = req.body;
     if (!movie_id) return res.status(400).json({error: 'movie_id is required'});
 
-    db.run('INSERT INTO watch_history (movie_id) VALUES (?)', [movie_id], function (err) {
+    db.run('INSERT INTO watch_history (movie_id, user_id) VALUES (?, ?)', [movie_id, req.userId], function (err) {
         if (err) return res.status(500).json({ error: err.message });
         res.status(201).json({ id: this.lastID });
     });
 });
 
 // remove movie from watch history
-app.delete('/history/:id', (req, res) => {
-  db.run('DELETE FROM watch_history WHERE id = ?', [req.params.id], function (err) {
+app.delete('/history/:id', requireAuth, (req, res) => {
+  db.run('DELETE FROM watch_history WHERE id = ? AND user_id = ?', [req.params.id, req.userId], function (err) {
     if (err) return res.status(500).json({ error: err.message });
     if (this.changes === 0) return res.status(404).json({ error: 'History entry not found'});
     res.json({message: 'Removed from history'});
@@ -155,8 +156,8 @@ app.delete('/history/:id', (req, res) => {
 });
 
 // get preferences
-app.get('/preferences', (req, res) => {
-  db.get('SELECT * FROM preferences WHERE user_id = ?', [TEMP_USER_ID], (err, row) => {
+app.get('/preferences', requireAuth, (req, res) => {
+  db.get('SELECT * FROM preferences WHERE user_id = ?', [req.userId], (err, row) => {
     if (err) return res.status(500).json({ error: err.message });
     res.json(row || {}); // empty object if nothing saved yet
   });
@@ -171,7 +172,7 @@ app.get('/preferences', (req, res) => {
 // });
 
 // save preferences - creates the row the first time, then updates it after
-app.put('/preferences', (req, res) => {
+app.put('/preferences', requireAuth, (req, res) => {
   const { genre1, genre2, genre3, rating, familyFriendly, includeWatched } = req.body;
 
   const sql = `
@@ -187,7 +188,7 @@ app.put('/preferences', (req, res) => {
   `;
 
   const params = [
-    TEMP_USER_ID,
+    req.userId,
     genre1 || null, genre2 || null, genre3 || null,
     rating || 0,
     familyFriendly ? 1 : 0,

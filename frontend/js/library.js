@@ -1,9 +1,8 @@
 // This javascript file will cover the user's library page.
 
-"use strict";
+import { API_BASE, authFetch} from './api.js';
 
 (function () {
-    const API_BASE = 'http://localhost:3000';
 
     let allMovies = [];
     let watchedIds = new Set();
@@ -11,7 +10,7 @@
     let searchBar;
     let sortMovies;
 
-    window.addEventListener('load', init);
+    window.addEventListener('load', init());
 
     function init() {
         if (typeof $ !== 'undefined') {
@@ -30,10 +29,13 @@
     }
 
     function loadMovies() {
-        Promise.all([
-            fetch(`${API_BASE}/movies`).then(res => res.json()),
-            fetch(`${API_BASE}/history`).then(res => res.json())
-        ])
+    Promise.all([
+        fetch(`${API_BASE}/movies`).then(res => res.json()),
+        authFetch('/history').then(res => {
+            if (!res.ok) throw new Error("Could not load history");
+            return res.json();
+        })
+    ])
             .then(([movies, history]) => {
                 allMovies = movies;
                 watchedIds = new Set(history.map(movie => movie.id));
@@ -114,7 +116,7 @@
         const movieId = Number(button.dataset.id);
         button.disabled = true;
 
-        fetch(`${API_BASE}/history`, {
+        authFetch(`/history`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ movie_id: movieId })

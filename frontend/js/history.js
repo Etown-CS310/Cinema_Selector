@@ -3,7 +3,7 @@
 
 $("#navbar").load("navbar.html");
 
-const API_BASE = 'http://localhost:3000';
+import { authFetch } from './api.js';
 let allHistory = [];
 
 function starsForRating(rating) {
@@ -83,7 +83,7 @@ document.getElementById("history-container").addEventListener("click", event => 
 
     const historyId = Number(event.target.dataset.historyId);
 
-    fetch(`${API_BASE}/history/${historyId}`, { method: "DELETE"})
+    authFetch(`/history/${historyId}`, { method: "DELETE"})
     .then(res => {
         if (!res.ok) throw new Error("Request failed");
 
@@ -97,8 +97,11 @@ document.getElementById("history-container").addEventListener("click", event => 
 });
 
 function loadHistory() {
-    fetch(`${API_BASE}/history`)
-    .then(res => res.json())
+    authFetch('/history')
+    .then(res => {
+        if (!res.ok) throw new Error("Could not load history");
+        return res.json();
+    })
     .then(history => {
         allHistory = history;
         renderHistory();

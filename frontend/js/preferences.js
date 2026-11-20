@@ -1,12 +1,12 @@
 // This javascript file will cover the user preferences page.
 
+import { authFetch } from './api.js';
 "use strict";
 
 (function(){
-    const API_BASE = 'http://localhost:3000';
     let favoriteGenres = [];
 
-    window.addEventListener("load", init);
+    init();
 
     function init(){
         // const prefBtn = document.querySelector(".preferences");
@@ -23,8 +23,11 @@
 
     // gets saved preferences from the database and fills the form/card
     function loadPreferences() {
-        fetch(`${API_BASE}/preferences`)
-        .then(res => res.json())
+        authFetch('/preferences')
+        .then(res => {
+            if (!res.ok) throw new Error("Could not load preferences");
+            return res.json();
+        })
         .then(row => {
             favoriteGenres = [row.genre1, row.genre2, row.genre3].filter(Boolean);
             // document.getElementById("cert").value = row.certification || "";
@@ -112,7 +115,7 @@
             includeWatched: document.getElementById("incWatched").checked
         };
 
-        fetch(`${API_BASE}/preferences`, {
+        authFetch(`/preferences`, {
             method: "PUT",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(body)
