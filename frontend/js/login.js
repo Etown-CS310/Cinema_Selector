@@ -22,16 +22,16 @@ async function syncUser(user) {
 }
 
 const form = document.getElementById('login-form');
-const nameInput = document.getElementById('name');
+//const nameInput = document.getElementById('name');
 const emailInput = document.getElementById('email');
 const passwordInput = document.getElementById('password');
-const confirmInput = document.getElementById('confirm');
+//const confirmInput = document.getElementById('confirm');
 const loginBtn = document.getElementById('login-btn');
 
 const registerBtn = document.getElementById('register-btn');
 const message = document.getElementById('login-message');
 
-let creatingAccount = false;
+//let creatingAccount = false;
 
 onAuthStateChanged(auth, async (user) => {
   if (user && !creatingAccount){
@@ -47,28 +47,7 @@ form.addEventListener('submit', async (event) => {
   const email = emailInput.value.trim();
   const password = passwordInput.value;
 
-  if(event.submitter === registerBtn){
-    const name = nameInput.value.trim();
-
-    if (!name) return showMessage(message, 'Please enter your name.');
-    if (password !== confirmInput.value) return showMessage(message, 'Passwords do not match.');
-
-    creatingAccount = true;
-    setLoading(registerBtn, true, 'Creating account...');
-
-    try {
-        const { user } = await createUserWithEmailAndPassword(auth, email, password);
-        await updateProfile(user, { displayName: name });
-        await syncUser(user);
-        window.location.href = '/frontend/index.html';
-    } catch (error) {
-        creatingAccount = false;
-        showMessage(message, friendlyError(error));
-        setLoading(registerBtn, false);
-    }
-  } else {
-    if (!email || !password) return showMessage(message, 'Please enter your email and password.');
-    setLoading(loginBtn, true, 'Logging in...');
+  setLoading(loginBtn, true);
     try {
         await signInWithEmailAndPassword(auth, email, password);
         // onAuthStateChanged will handle the redirect
@@ -76,7 +55,6 @@ form.addEventListener('submit', async (event) => {
         console.error(error.code, error.message);
         showMessage(message, friendlyError(error));
         setLoading(loginBtn, false);
-    }
     }
 });
 

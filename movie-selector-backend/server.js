@@ -162,6 +162,14 @@ app.get('/preferences', (req, res) => {
   });
 });
 
+// //get preferences with user_id
+// app.get('/preferences', requireAuth, (req, res) => {
+//   db.get('SELECT * FROM preferences WHERE user_id = ?', [req.user_id], (err, row) => {
+//     if (err) return res.status(500).json({ error: err.message });
+//     res.json(row || {}); // empty object if nothing saved yet
+//   });
+// });
+
 // save preferences - creates the row the first time, then updates it after
 app.put('/preferences', (req, res) => {
   const { genre1, genre2, genre3, rating, familyFriendly, includeWatched } = req.body;
@@ -191,6 +199,36 @@ app.put('/preferences', (req, res) => {
     res.json({ message: 'Preferences saved' });
   });
 });
+
+// save preferences - with user_id
+// app.put('/preferences', requireAuth, (req, res) => {
+//   const { genre1, genre2, genre3, rating, familyFriendly, includeWatched } = req.body;
+
+//   const sql = `
+//     INSERT INTO preferences (user_id, genre1, genre2, genre3, rating, familyFriendly, includeWatched)
+//     VALUES (?, ?, ?, ?, ?, ?, ?)
+//     ON CONFLICT(user_id) DO UPDATE SET
+//       genre1 = excluded.genre1,
+//       genre2 = excluded.genre2,
+//       genre3 = excluded.genre3,
+//       rating = excluded.rating,
+//       familyFriendly = excluded.familyFriendly,
+//       includeWatched = excluded.includeWatched
+//   `;
+
+//   const params = [
+//     req.userId,
+//     genre1 || null, genre2 || null, genre3 || null,
+//     rating || 0,
+//     familyFriendly ? 1 : 0,
+//     includeWatched ? 1 : 0
+//   ];
+
+//   db.run(sql, params, function (err) {
+//     if (err) return res.status(500).json({ error: err.message });
+//     res.json({ message: 'Preferences saved' });
+//   });
+// });
 
 app.post('/api/users/sync', async (req, res) => {
   const token = getToken(req);

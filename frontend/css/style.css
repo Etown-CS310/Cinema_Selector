@@ -421,3 +421,8 @@ logo
     margin: 0;
     font-size: 0.9rem;
 }
+
+.loginLink {
+    color: #8c1c13;
+    text-decoration: underline;
+}
