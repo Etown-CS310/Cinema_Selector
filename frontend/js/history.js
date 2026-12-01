@@ -1,6 +1,5 @@
 // handles search, genre filtering, and sorting for the watch history page
 // uses movieInventory array as well
-import { authFetch } from "./auth.js"; 
 
 $("#navbar").load("navbar.html");
 
