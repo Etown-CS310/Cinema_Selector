@@ -1,4 +1,5 @@
 // This file takes care of the JS on the randomizer/index page.
+import { authFetch } from "./auth.js";
 
 /**
  * Scoring Algorithm:

@@ -1,0 +1,17 @@
+runtime: nodejs24
+
+beta_settings:
+  cloud_sql_instances: "cinema-selector-516314:us-east1:cinema-selector-db"
+env_variables: 
+  INSTANCE_UNIX_SOCKET: "/cloudsql/cinema-selector-516314:us-east1:cinema-selector-db"
+  DB_USER: "web-api"
+  DB_PASS: "cinemaSelector"
+  DB_NAME: "cinema_db"
+  TMDB_TOKEN: "eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiIyNGI0YWFhYmNiZTgwNGUyMjEwZDQwNWQ4ZmYzYzY4YyIsIm5iZiI6MTc5MzYzMDM0Ni45MTI5OTk5LCJzdWIiOiI2YWU4YTA4YTEyNmQ2ODQyOTNhNmVjYzQiLCJzY29wZXMiOlsiYXBpX3JlYWQiXSwidmVyc2lvbiI6MX0.XeCaoVGBD9E1uu0YIGalMBmjhJDZkp__6klz2dz1unc"
+  FIREBASE_API_KEY: "AIzaSyC9J2d7ee_bVKI2A3G8rZ6kAx-rs-2CtqA"
+  FIREBASE_AUTH_DOMAIN: "cinema-selector.firebaseapp.com"
+  FIREBASE_PROJECT_ID: "cinema-selector"
+  FIREBASE_STORAGE_BUCKET: "cinema-selector.firebasestorage.app"
+  FIREBASE_MESSAGING_SENDER_ID: "735678868974"
+  FIREBASE_APP_ID: "1:735678868974:web:8ef76828c6933b5dd3f2ff"
+

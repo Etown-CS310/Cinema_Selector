@@ -1,4 +1,5 @@
 // This javascript file will cover the user preferences page.
+import { authFetch } from "./auth.js";
 
 import { authFetch } from './api.js';
 "use strict";

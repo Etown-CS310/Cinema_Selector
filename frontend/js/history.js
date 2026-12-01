@@ -1,5 +1,6 @@
 // handles search, genre filtering, and sorting for the watch history page
 // uses movieInventory array as well
+import { authFetch } from "./auth.js"; 
 
 $("#navbar").load("navbar.html");
 
@@ -67,7 +68,7 @@ function renderHistory() {
                     <p class="card-text">${starsForRating(movie.rating)}
                         <span class="rating-number">${movie.rating.toFixed(1)}/10</span>
                     </p>
-                    <p class="card-text"><small class="text-muted">Watched ${movie.date_watched}</small></p>
+                    <small class="text-muted">Watched ${new Date(movie.date_watched).toLocaleDateString()}</small>
                     <button class="btn btn-sm btn-outline-danger remove-btn" data-history-id="${movie.history_id}">
                         Remove from History
                     </button>
@@ -107,9 +108,9 @@ function loadHistory() {
         renderHistory();
     })
     .catch(err => {
-            console.error("Could not load history:", err);
-            document.getElementById("history-container").innerHTML =
-                `<p class="text-center">Couldn't load history. Is the backend running?</p>`;
+        console.error("Could not load history:", err);
+        document.getElementById("history-container").innerHTML =
+            `<p class="text-center">Couldn't load history. Is the backend running?</p>`;
     });
 }
 
