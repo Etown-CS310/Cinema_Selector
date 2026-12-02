@@ -5,13 +5,14 @@ import {
   updateProfile,
   onAuthStateChanged,
 } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js';
+import { API_BASE } from './api.js';
 
 $("#navbar").load("navbar.html");
 
 async function syncUser(user) {
   try {
     const token = await user.getIdToken(true);
-    const res = await fetch('http://localhost:3000/api/users/sync', {
+    const res = await fetch(`${API_BASE}/api/users/sync`, {
       method: 'POST',
       headers: { Authorization: `Bearer ${token}` },
     });
@@ -34,7 +35,7 @@ let creatingAccount = false;
 onAuthStateChanged(auth, async (user) => {
   if (user && !creatingAccount){
     await syncUser(user);
-    window.location.href = '/frontend/index.html';
+    window.location.href = '/index.html';
   } 
 });
 
@@ -53,7 +54,7 @@ form.addEventListener('submit', async (event) => {
       const { user } = await createUserWithEmailAndPassword(auth, email, password);
       await updateProfile(user, { displayName: name });
       await syncUser(user);
-      window.location.href = '/frontend/index.html';
+      window.location.href = '/index.html';
   } catch (error) {
       creatingAccount = false;
       showMessage(message, friendlyError(error));

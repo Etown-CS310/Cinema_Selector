@@ -2,7 +2,9 @@
 import { auth } from './firebase.js';
 import { onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js';
 
-export const API_BASE = 'http://localhost:3000';
+export const API_BASE = location.hostname === 'localhost' || location.hostname === '127.0.0.1'
+        ? 'http://localhost:3000'
+        : 'https://cinema-selector-516314.ue.r.appspot.com';
 
 function getCurrentUser() {
     return new Promise(resolve => {

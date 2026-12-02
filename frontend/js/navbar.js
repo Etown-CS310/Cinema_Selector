@@ -23,7 +23,7 @@ function initButton(){
 
         try{
             await signOut(auth);
-            window.location.href = '/frontend/login.html';
+            window.location.href = '/login.html';
         } catch (error) {
             console.error("Sign out failed: ", error);
         }

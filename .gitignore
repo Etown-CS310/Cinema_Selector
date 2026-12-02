@@ -149,3 +149,6 @@ vite.config.ts.timestamp-*
 *.db
 
 serviceAccountKey.json
+serviceAccountKeyold.json
+
+app.yaml

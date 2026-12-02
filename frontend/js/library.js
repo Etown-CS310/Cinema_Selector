@@ -10,7 +10,7 @@ import { API_BASE, authFetch} from './api.js';
     let searchBar;
     let sortMovies;
 
-    window.addEventListener('load', init());
+    window.addEventListener('load', init);
 
     function init() {
         if (typeof $ !== 'undefined') {

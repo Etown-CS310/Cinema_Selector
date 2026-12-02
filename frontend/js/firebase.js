@@ -1,8 +1,14 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js';
 import { getAuth } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js';
 
-const response = await fetch('http://localhost:3000/api/firebase-config');
-const firebaseConfig = await response.json();
+const firebaseConfig = {
+    apiKey: "AIzaSyDUIOzEPbi3zavFgPBfi1EVb01nSzng7Xw",
+    authDomain: "cinema-selector-516314.firebaseapp.com",
+    projectId: "cinema-selector-516314",
+    storageBucket: "cinema-selector-516314.firebasestorage.app",
+    messagingSenderId: "825587516643",
+    appId: "1:825587516643:web:172f0b041de6ed581f31d6"
+};
 
 const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
@@ -14,7 +20,7 @@ export function friendlyError(error){
         'auth/user-not-found': 'Incorrect email or password',
         'auth/wrong-password': 'Incorrect email or password.',
     };
-    console.error('error');
+    console.error(error);
     return messages[error.code] || error.message;
 }
 
