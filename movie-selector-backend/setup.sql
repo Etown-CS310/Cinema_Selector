@@ -76,15 +76,6 @@ CREATE TABLE `preferences` (
 ) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
---
--- Dumping data for table `preferences`
---
-
-LOCK TABLES `preferences` WRITE;
-/*!40000 ALTER TABLE `preferences` DISABLE KEYS */;
-INSERT INTO `preferences` VALUES (1,31,'Action','Romance','Comedy',5,0,0),(4,33,'Animation','Horror','Mystery',5,0,0);
-/*!40000 ALTER TABLE `preferences` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `users`
@@ -103,15 +94,6 @@ CREATE TABLE `users` (
 ) ENGINE=InnoDB AUTO_INCREMENT=34 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
---
--- Dumping data for table `users`
---
-
-LOCK TABLES `users` WRITE;
-/*!40000 ALTER TABLE `users` DISABLE KEYS */;
-INSERT INTO `users` VALUES (1,'QOOjNXsni8Ns975RGbo5poaYieA2','dalyk@etown.edu','Katia Daly'),(31,'ccy5XnMqqGWS13QAHW5dpru1bO23','katia.n.daly@gmail.com','Katia Daly'),(33,'3wVm6d7DNbXYGaiEKXLGXHJSEVI2','ksaldana@gmail.com','Kathy');
-/*!40000 ALTER TABLE `users` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `watch_history`
@@ -133,15 +115,6 @@ CREATE TABLE `watch_history` (
 ) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
---
--- Dumping data for table `watch_history`
---
-
-LOCK TABLES `watch_history` WRITE;
-/*!40000 ALTER TABLE `watch_history` DISABLE KEYS */;
-INSERT INTO `watch_history` VALUES (1,3,31,'2026-12-02 00:46:26'),(3,39,31,'2026-12-02 00:47:22'),(4,65,31,'2026-12-02 00:48:01'),(5,118,31,'2026-12-02 00:49:20'),(6,122,33,'2026-12-02 01:32:33'),(7,103,33,'2026-12-02 01:32:37'),(8,61,33,'2026-12-02 01:32:40');
-/*!40000 ALTER TABLE `watch_history` ENABLE KEYS */;
-UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
 
 /*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
