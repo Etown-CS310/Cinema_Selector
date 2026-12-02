@@ -1,0 +1,17 @@
+runtime: nodejs24
+
+beta_settings:
+  cloud_sql_instances: "<project-id>:<region>:<instance-name>"
+env_variables:
+  INSTANCE_UNIX_SOCKET: "/cloudsql/<project-id>:<region>:<instance-name>"
+  DB_USER: "<db-user>"
+  DB_PASS: "<db-password>"
+  DB_NAME: "cinema_db"
+  TMDB_TOKEN: "<tmdb-read-access-token>"
+  FIREBASE_API_KEY: "<firebase-api-key>"
+  FIREBASE_AUTH_DOMAIN: "<project-id>.firebaseapp.com"
+  FIREBASE_PROJECT_ID: "<project-id>"
+  FIREBASE_STORAGE_BUCKET: "<project-id>.firebasestorage.app"
+  FIREBASE_MESSAGING_SENDER_ID: "<sender-id>"
+  FIREBASE_APP_ID: "<firebase-app-id>"
+  FRONTEND_URL: "https://<project-id>.web.app,https://<project-id>.firebaseapp.com"
